@@ -1,6 +1,6 @@
-# Hardverapró figyelő (felhőben fut, VS Code nélkül)
+# Hardverapró figyelő
 
-30 percenként a GitHub szervere futtatja, nem a te géped. Te csak egyszer állítod be (kb. 10 perc, kattintgatás),
+30 percenként a GitHub szervere futtatja
 utána a telefonodra jön az értesítés, ha jó dealt talál.
 
 ## Mit csinál?
@@ -68,4 +68,3 @@ kötelező átvételi mód (`require_pickup_any: ["személyes", "foxpost"]`), pl
 - **Blokkolás kockázata**: egyes oldalak a felhőszolgáltatók IP-címeit tiltják. Ha a diagnose `HTTP 403/429`-et mutat, ugyanez a program otthoni gépen/Raspberry Pi-n (`python hardverapro_watcher.py --loop`) még működhet.
 - **Szabályok**: nézd át a Hardverapró felhasználási feltételeit az automatikus lekérdezésről. A program lassan, szünetekkel kérdez, de a döntés és a felelősség a tiéd. Csak személyes használatra futtasd.
 - A tárhely nélküli címek (pl. „iPhone 15 Pro eladó”) nem értékelhetők, ezeket kihagyja.
-- A GitHub az ütemezett futásokat késleltetheti, és ha hónapokig nincs a repóban aktivitás, leállíthatja. Ilyenkor az Actions fülön újra lehet indítani.
