@@ -1,0 +1,55 @@
+# ============================ HARDVERAPRÓ FIGYELŐ – BEÁLLÍTÁSOK ============================
+# Az URL-ek a keresőoldalak linkjei. Ha egy link nem működik (a --diagnose megmutatja),
+# nyisd meg a Hardveraprót böngészőben, állítsd be a keresést/kategóriát, és másold be a címsorból a linket.
+
+settings:
+  # --- Mikor számít valami dealnek? (a piaci mediánhoz képest) ---
+  deal_percent: 10          # ennyi %-kal a medián alatt -> "🔥 Jó deal"
+  great_percent: 18         # ennyi % alatt -> "🔥🔥 Nagyon jó deal"
+  suspicious_percent: 45    # ennyi % alatt -> "⚠️ Gyanúsan olcsó" (csalás / zárolt gyanú)
+  min_samples: 5            # legalább ennyi hirdetés kell egy modellhez, hogy legyen piaci ár
+  market_window_days: 14    # az utolsó ennyi nap hirdetéseiből számol (az eltűnt, valószínűleg elkelt hirdetések is beleszámítanak)
+  min_valid_price: 5000     # ennél olcsóbbat (tok, kábel, elírás) eldob
+
+  # --- Eladó- és átvétel-ellenőrzés (csak a jelölteknél, a hirdetés megnyitásával) ---
+  min_seller_positive: 5    # legalább ennyi pozitív értékelés
+  max_negative_ratio: 0.05  # a negatívak aránya max 5%
+  require_rating: false     # true = ha nem olvasható ki az értékelés, akkor is kihagyja
+  require_pickup_any: []    # pl. ["személyes", "foxpost", "gls"] – ha kitöltöd, csak ilyen átvételi móddal jelez
+
+  # --- Egyéb kizáró szavak (a beépített lista: törött, repedt, hibás, iCloud, letiltható, blokkolt, zárolt, alkatrész, részlet, felvásárlás, stb.) ---
+  extra_exclude: []
+
+  # --- Sebesség / udvariasság ---
+  max_pages: 3              # kategóriánként ennyi találati oldalt néz át
+  max_detail_fetches: 12    # egy futásban max ennyi hirdetést nyit meg részletesen
+  max_alerts_per_run: 10    # egy futásban max ennyi értesítés
+  delay_seconds: [2.0, 4.0] # véletlen szünet a kérések között
+  interval_minutes: 20      # csak a --loop módban számít (GitHub Actionsnél a watch.yml cron-ja dönt)
+
+categories:
+  - name: iPhone
+    model: iphone
+    urls:
+      - "https://hardverapro.hu/aprok/keres.php?stext=iphone"
+
+  - name: iPad
+    model: ipad
+    urls:
+      - "https://hardverapro.hu/aprok/keres.php?stext=ipad"
+
+  - name: Apple Watch
+    model: watch
+    urls:
+      - "https://hardverapro.hu/aprok/keres.php?stext=apple+watch"
+
+  - name: PlayStation 5
+    model: ps5
+    urls:
+      - "https://hardverapro.hu/aprok/keres.php?stext=ps5"
+
+  - name: Videókártya
+    model: gpu
+    urls:
+      - "https://hardverapro.hu/aprok/keres.php?stext=rtx"
+      - "https://hardverapro.hu/aprok/keres.php?stext=rx"

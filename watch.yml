@@ -1,0 +1,54 @@
+# Ezt a fájlt a repóban a .github/workflows/watch.yml útvonalra kell tenni (lásd README).
+name: hardverapro-figyelo
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"      # 30 percenként (UTC); a GitHub kicsit késleltetheti
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "diagnose = próba (nem értesít), run = éles futás"
+        type: choice
+        default: diagnose
+        options: [diagnose, run]
+
+permissions:
+  contents: write                # az állapotfájl (state.json) visszamentéséhez
+
+concurrency:
+  group: watcher
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Futtatás
+        env:
+          MODE: ${{ github.event.inputs.mode || 'run' }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "$MODE" = "diagnose" ]; then
+            python hardverapro_watcher.py --diagnose
+          else
+            python hardverapro_watcher.py --once
+          fi
+
+      - name: Állapot mentése
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git diff --cached --quiet || (git commit -m "állapot frissítése" && git push)
